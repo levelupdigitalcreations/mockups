@@ -122,6 +122,9 @@
   form.book-form input,form.book-form select,form.book-form textarea{width:100%;background:rgba(6,13,28,.55);border:1px solid rgba(255,255,255,.18);border-radius:12px;color:var(--ink);font:inherit;font-size:15px;padding:13px 14px;outline:none}
   form.book-form input:focus,form.book-form select:focus,form.book-form textarea:focus{border-color:var(--blue)}
   form.book-form textarea{resize:vertical;min-height:84px}
+  .preview-note{margin:0 0 18px;font-size:15px;line-height:1.5}
+  .preview-note strong{display:block;margin-bottom:3px}
+  .form-done a{color:inherit;text-underline-offset:.15em}
   form.book-form .submit{width:100%;background:var(--green);color:#fff;border:none;font:inherit;font-size:15.5px;font-weight:600;height:54px;border-radius:999px;cursor:pointer}
   .form-done{display:none;background:rgba(12,132,66,.16);border:1px solid rgba(12,132,66,.55);border-radius:14px;padding:16px 18px;font-size:15px;line-height:1.55;color:#DDF5E6}
   /* footer */
@@ -214,8 +217,8 @@
 
     <div class="hero-copy" id="heroCopy">
       <div class="eyebrow" id="heroEyebrow">Henderson · Las Vegas · Southern Nevada</div>
-      <h1 id="heroHeadline">Prices from 2026.<br><span class="line2">Not 2021.</span></h1>
-      <p class="hero-p" id="heroPara">Current pricing on repairs, openers and new doors — posted up front, in the open. And a free quote any hour of the day, not just 8 to 5.</p>
+      <h1 id="heroHeadline" aria-label="Get current pricing before work begins.">Get current pricing<br><span class="line2">before work begins.</span></h1>
+      <p class="hero-p" id="heroPara">Call for a free quote on garage door repairs, openers, or a new door. Your quote covers parts and labor.</p>
       <div class="hero-btns" id="heroBtns">
         <a class="btn-primary" href="tel:+17022652280">Call (702) 265-2280</a>
         <button class="btn-ghost" type="button" id="btnServices">See Services</button>
@@ -261,20 +264,21 @@
 
   <section class="section" id="book">
     <div class="sec-eyebrow">Free Quote</div>
-    <h2 class="sec-title" id="bookTitle">Get a free quote — any hour</h2>
+    <h2 class="sec-title" id="bookTitle">Get a free quote</h2>
     <div class="book-grid">
       <div>
-        <p class="sec-sub" id="bookSub" style="margin-top:0">Garage doors don’t break on a schedule. Send a request any time and we’ll come back with current pricing — or call the shop Mon–Fri, 8 to 5.</p>
+        <p class="sec-sub" id="bookSub" style="margin-top:0">Call the shop Monday through Friday, 8 AM to 5 PM, to discuss your door and get a quote.</p>
         <ul class="book-points" id="bookPoints"><li>Current pricing — no 2021 numbers, no surprises</li><li>Free quote, with no hidden costs or fees</li><li>Every job covered by a three-year warranty</li></ul>
         <a class="btn-primary book-call" href="tel:+17022652280">Call (702) 265-2280</a>
       </div>
-      <form class="book-form" id="bookForm" novalidate>
-        <div class="fld"><label for="fName">Your name</label><input id="fName" name="name" type="text" autocomplete="name" required></div>
-        <div class="fld"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" required></div>
+      <form class="book-form" id="bookForm" method="dialog" autocomplete="off" aria-labelledby="previewLabel" aria-describedby="previewHelp">
+        <p class="preview-note"><strong id="previewLabel">Concept preview</strong><span id="previewHelp">Use example details or leave the fields blank. Entries stay in your browser.</span></p>
+        <div class="fld"><label for="fName">Your name</label><input id="fName" name="name" type="text"></div>
+        <div class="fld"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel"></div>
         <div class="fld"><label for="fService">What do you need?</label><select id="fService" name="service"><option>Door Repair &amp; Parts</option><option>Openers &amp; Remotes</option><option>New Door Installation</option><option>Sections &amp; Upgrades</option><option>Weather Seal &amp; Insulation</option><option>Diagnostic &amp; Maintenance</option><option>Something else</option></select></div>
         <div class="fld"><label for="fNotes">What's going on?</label><textarea id="fNotes" name="notes" placeholder="Garage door won’t close — started this morning…"></textarea></div>
-        <button class="submit" type="submit">Request My Free Quote</button>
-        <div class="form-done" id="formDone">Request received. We’ll come back to you with current pricing — if it’s urgent, call (702) 265-2280 now.</div>
+        <button class="submit" type="submit">Preview quote request</button>
+        <div class="form-done" id="formDone" tabindex="-1">Preview complete. No request was sent. For a free quote, call <a href="tel:+17022652280">(702) 265-2280</a>.</div>
       </form>
     </div>
   </section>
@@ -288,7 +292,7 @@
     </div>
     <div class="foot-meta">
       Serving <span>Las Vegas, Henderson &amp; Southern Nevada</span><br>
-      <span>Mon–Fri · 8 AM – 5 PM · Quotes online anytime</span><br>
+      <span>Mon–Fri · 8 AM – 5 PM</span><br>
       <a href="tel:+17022652280">Call (702) 265-2280</a>
     </div>
   </div>
@@ -468,8 +472,9 @@ if(reduced){
 /* booking form — interaction only; confirmation copy is static HTML */
 document.getElementById('bookForm').addEventListener('submit', e=>{
   e.preventDefault();
-  document.getElementById('formDone').style.display = 'block';
-  e.target.querySelector('.submit').textContent = 'Request Sent';
+  const confirmation = document.getElementById('formDone');
+  confirmation.style.display = 'block';
+  confirmation.focus();
 });
 </script>
 </body>

@@ -130,6 +130,9 @@
   form.book-form input,form.book-form select,form.book-form textarea{width:100%;background:rgba(4,17,36,.55);border:1px solid rgba(255,255,255,.18);border-radius:12px;color:var(--ink);font:inherit;font-size:15px;padding:13px 14px;outline:none}
   form.book-form input:focus,form.book-form select:focus,form.book-form textarea:focus{border-color:var(--blue)}
   form.book-form textarea{resize:vertical;min-height:84px}
+  .preview-note{margin:0 0 18px;font-size:15px;line-height:1.5}
+  .preview-note strong{display:block;margin-bottom:3px}
+  .form-done a{color:inherit;text-underline-offset:.15em}
   form.book-form .submit{width:100%;background:var(--blue);color:#041124;border:none;font:inherit;font-size:15.5px;font-weight:700;height:54px;border-radius:999px;cursor:pointer}
   .form-done{display:none;background:rgba(255,204,16,.10);border:1px solid rgba(255,204,16,.45);border-radius:14px;padding:16px 18px;font-size:15px;line-height:1.55;color:#FFEFB0;margin-top:18px}
   /* footer */
@@ -341,13 +344,14 @@
         </ul>
         <a class="btn-primary book-call" href="tel:+17023820000">Call (702) 382-0000</a>
       </div>
-      <form class="book-form" id="bookForm" novalidate>
-        <div class="fld"><label for="fName">Your name</label><input id="fName" name="name" type="text" autocomplete="name" required></div>
-        <div class="fld"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" required></div>
+      <form class="book-form" id="bookForm" method="dialog" autocomplete="off" aria-labelledby="previewLabel" aria-describedby="previewHelp">
+        <p class="preview-note"><strong id="previewLabel">Concept preview</strong><span id="previewHelp">Use example details or leave the fields blank. Entries stay in your browser.</span></p>
+        <div class="fld"><label for="fName">Your name</label><input id="fName" name="name" type="text"></div>
+        <div class="fld"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel"></div>
         <div class="fld"><label for="fService">What happened?</label><select id="fService" name="service"><option>Car Accidents</option><option>Truck Accidents</option><option>Motorcycle Accidents</option><option>Pedestrian Accidents</option><option>Slip &amp; Fall Accidents</option><option>Workers' Comp</option><option>Something else</option></select></div>
         <div class="fld"><label for="fNotes">Tell us what happened</label><textarea id="fNotes" name="notes" placeholder="Rear-ended on the 215 last night, neck pain since…"></textarea></div>
-        <button class="submit" type="submit">Request My Free Consultation</button>
-        <div class="form-done" id="formDone">Concept demo: in the live build, this inquiry is answered, qualified, and booked in the moment — day or night. Prefer to talk? Call (702) 382-0000.</div>
+        <button class="submit" type="submit">Preview consultation request</button>
+        <div class="form-done" id="formDone" tabindex="-1">Preview complete. No request was sent. For a consultation, call <a href="tel:+17023820000">(702) 382-0000</a>.</div>
       </form>
     </div>
   </section>
@@ -418,8 +422,9 @@ document.getElementById('btnServices').addEventListener('click', ()=>scrollToId(
 /* booking form — interaction only; confirmation copy is static HTML */
 document.getElementById('bookForm').addEventListener('submit', e=>{
   e.preventDefault();
-  document.getElementById('formDone').style.display = 'block';
-  e.target.querySelector('.submit').textContent = 'Request Sent';
+  const confirmation = document.getElementById('formDone');
+  confirmation.style.display = 'block';
+  confirmation.focus();
 });
 
 /* ---------- scroll choreography (house pattern) ---------- */

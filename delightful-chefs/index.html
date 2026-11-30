@@ -145,6 +145,9 @@
   form.book-form input,form.book-form select,form.book-form textarea{width:100%;background:#FFFDF8;border:1px solid rgba(17,62,56,.25);border-radius:12px;color:var(--ink);font:inherit;font-size:15px;padding:13px 14px;outline:none}
   form.book-form input:focus,form.book-form select:focus,form.book-form textarea:focus{border-color:var(--teal-mid)}
   form.book-form textarea{resize:vertical;min-height:84px}
+  .preview-note{margin:0 0 18px;font-size:15px;line-height:1.5}
+  .preview-note strong{display:block;margin-bottom:3px}
+  .form-done a{color:inherit;text-underline-offset:.15em}
   form.book-form .submit{width:100%;background:var(--deep);color:#fff;border:none;font:inherit;font-size:15.5px;font-weight:700;height:54px;border-radius:999px;cursor:pointer}
   .form-done{display:none;background:rgba(52,186,168,.12);border:1px solid rgba(35,124,112,.45);border-radius:14px;padding:16px 18px;font-size:15px;line-height:1.55;color:var(--deep);margin-top:18px}
   /* footer — plain flow blocks, generous line-height, no transforms */
@@ -343,7 +346,7 @@
     <h2 class="sec-title" id="bookTitle">Plan your menu with Chef Kristina</h2>
     <div class="book-grid">
       <div>
-        <p class="sec-sub" id="bookSub" style="margin-top:0">Tell us about your meal or event, and Chef Kristina will help you customize a menu and book your date.</p>
+        <p class="sec-sub" id="bookSub" style="margin-top:0">Call Chef Kristina to discuss your meal or event, customize a menu, and book your date.</p>
         <ul class="book-points" id="bookPoints">
           <li>Menus customized to your tastes, dietary needs, and occasion</li>
           <li>Organic, sustainable, non-GMO ingredients, sourced with care</li>
@@ -351,13 +354,14 @@
         </ul>
         <a class="btn-primary book-call" href="tel:+15629165844">Call (562) 916-5844</a>
       </div>
-      <form class="book-form" id="bookForm" novalidate>
-        <div class="fld"><label for="fName">Your name</label><input id="fName" name="name" type="text" autocomplete="name" required></div>
-        <div class="fld"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" required></div>
+      <form class="book-form" id="bookForm" method="dialog" autocomplete="off" aria-labelledby="previewLabel" aria-describedby="previewHelp">
+        <p class="preview-note"><strong id="previewLabel">Concept preview</strong><span id="previewHelp">Use example details or leave the fields blank. Entries stay in your browser.</span></p>
+        <div class="fld"><label for="fName">Your name</label><input id="fName" name="name" type="text"></div>
+        <div class="fld"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel"></div>
         <div class="fld"><label for="fService">What are you planning?</label><select id="fService" name="service"><option>Personal Chef Service</option><option>Boutique Catering</option><option>In-Home Personal Chef Service</option><option>Something else</option></select></div>
         <div class="fld"><label for="fNotes">Tell us about it</label><textarea id="fNotes" name="notes" placeholder="Anniversary dinner for eight at home, next month…"></textarea></div>
-        <button class="submit" type="submit">Send My Inquiry</button>
-        <div class="form-done" id="formDone">Inquiry received. Chef Kristina will reach out shortly to plan your menu — need her sooner? Call (562) 916-5844.</div>
+        <button class="submit" type="submit">Preview catering inquiry</button>
+        <div class="form-done" id="formDone" tabindex="-1">Preview complete. No request was sent. To plan your menu with Chef Kristina, call <a href="tel:+15629165844">(562) 916-5844</a>.</div>
       </form>
     </div>
   </section>
@@ -426,8 +430,9 @@ document.getElementById('btnServices').addEventListener('click',()=>scrollToEl('
 /* inquiry form — interaction only; confirmation copy is static HTML */
 document.getElementById('bookForm').addEventListener('submit', e=>{
   e.preventDefault();
-  document.getElementById('formDone').style.display = 'block';
-  e.target.querySelector('.submit').textContent = 'Inquiry Sent';
+  const confirmation = document.getElementById('formDone');
+  confirmation.style.display = 'block';
+  confirmation.focus();
 });
 
 /* ---------- scroll choreography (house pattern) ---------- */
