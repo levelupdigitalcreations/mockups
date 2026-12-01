@@ -70,7 +70,7 @@
 
     .collection {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 1.15rem;
       margin: 0;
       padding: 0 0 clamp(3.25rem, 7vw, 6rem);
@@ -124,6 +124,24 @@
 
     .art--dining { --stroke: #659ba5; --glow: #174049; }
     .art--garage { --stroke: #7f93c7; --glow: #26365d; }
+    .art--chapter { --stroke: #79b6d0; --glow: #1a445e; }
+
+    .calendar-mark {
+      display: grid;
+      grid-template-columns: repeat(3, .47rem);
+      justify-content: center;
+      align-content: end;
+      gap: .44rem;
+      width: 4.2rem;
+      height: 3.65rem;
+      padding-bottom: .68rem;
+      border: 1px solid var(--stroke);
+      border-radius: .5rem;
+      background: linear-gradient(var(--stroke), var(--stroke)) 0 .78rem / 100% 1px no-repeat, #112b42;
+    }
+
+    .calendar-mark i { aspect-ratio: 1; border-radius: .12rem; background: #42769a; }
+    .calendar-mark i:nth-child(5) { background: #b5eaff; }
 
     .art::before, .art::after {
       position: absolute;
@@ -331,7 +349,7 @@
     footer a { text-underline-offset: .2em; }
     footer a:hover { color: var(--ink); }
 
-    @media (max-width: 54rem) {
+    @media (max-width: 67rem) {
       .collection { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
@@ -406,6 +424,21 @@
               <p class="category">Garage door services</p>
               <h2>Battle Born Garage Door</h2>
               <p class="concept">Website rebuild concept</p>
+            </div>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="./njhimss/">
+          <div class="art art--chapter" aria-hidden="true">
+            <div class="calendar-mark"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="card-body">
+            <div>
+              <p class="category">Healthcare technology association</p>
+              <h2>NJHIMSS</h2>
+              <p class="concept">Chapter website refresh concept</p>
             </div>
             <span class="arrow" aria-hidden="true">↗</span>
           </div>
