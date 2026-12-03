@@ -421,6 +421,7 @@ h1 em, h2 em { color: var(--peach); font-weight: 400; }
 .testimonial-quotes[data-swipe] + .carousel-swipe-hint { display: flex; color: #e6cdd8; }
 @media (pointer: coarse) {
   .gallery-carousel[data-ready] > .carousel-swipe-hint { display: flex; grid-column: 1 / -1; color: var(--secondary); }
+  .photo-viewer-controls > .carousel-swipe-hint { display: flex; margin: 0 3px; color: #e6cdd8; }
 }
 .testimonial-quote blockquote {
   margin: 0; align-self: center; font: 400 clamp(35px, 4.15vw, 67px)/1.02 var(--display); letter-spacing: -.02em;
@@ -864,6 +865,7 @@ h1 em, h2 em { color: var(--peach); font-weight: 400; }
     </div>
     <div class="gallery-controls photo-viewer-controls" role="group" aria-label="Browse fullscreen event photos">
       <button type="button" data-gallery-prev aria-label="Previous photo" aria-controls="photo-viewer-track" aria-disabled="true"><span class="gallery-arrow" aria-hidden="true"></span></button>
+      <p class="carousel-swipe-hint"><span aria-hidden="true">↔</span> Swipe for more photos</p>
       <button type="button" data-gallery-next aria-label="Next photo" aria-controls="photo-viewer-track"><span class="gallery-arrow" aria-hidden="true"></span></button>
     </div>
   </dialog>
