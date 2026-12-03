@@ -413,12 +413,15 @@ h1 em, h2 em { color: var(--peach); font-weight: 400; }
   animation: none; opacity: var(--quote-opacity, 1);
 }
 .testimonial-quotes[data-swipe] .testimonial-quote:focus-visible { outline-offset: -2px; }
-.testimonial-swipe-hint { display: none; }
-.testimonial-quotes[data-swipe] + .testimonial-swipe-hint {
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  margin-top: 16px; color: #e6cdd8; font-size: 12px;
+.carousel-swipe-hint {
+  display: none; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 16px; font-size: 12px;
 }
-.testimonial-swipe-hint span { font-size: 16px; line-height: 1; }
+.carousel-swipe-hint span { font-size: 16px; line-height: 1; }
+.testimonial-quotes[data-swipe] + .carousel-swipe-hint { display: flex; color: #e6cdd8; }
+@media (pointer: coarse) {
+  .gallery-carousel[data-ready] > .carousel-swipe-hint { display: flex; grid-column: 1 / -1; color: var(--secondary); }
+}
 .testimonial-quote blockquote {
   margin: 0; align-self: center; font: 400 clamp(35px, 4.15vw, 67px)/1.02 var(--display); letter-spacing: -.02em;
 }
@@ -758,6 +761,7 @@ h1 em, h2 em { color: var(--peach); font-weight: 400; }
                 <span>Event design</span>
               </button>
             </div>
+            <p class="carousel-swipe-hint"><span aria-hidden="true">↔</span> Swipe for more photos</p>
           </div>
         </div>
       </section>
@@ -805,7 +809,7 @@ h1 em, h2 em { color: var(--peach); font-weight: 400; }
                 <div class="carousel-stops" aria-hidden="true"><span></span><span></span><span></span></div>
               </div>
             </div>
-            <p class="testimonial-swipe-hint"><span aria-hidden="true">↔</span> Swipe for more quotes</p>
+            <p class="carousel-swipe-hint"><span aria-hidden="true">↔</span> Swipe for more quotes</p>
           </div>
         </div>
       </section>
