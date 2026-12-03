@@ -115,6 +115,9 @@ h1 em, h2 em { color: var(--peach); font-weight: 400; }
 
 .stage-effects, .story-controls { display: none; }
 .motion-on .story { height: 550svh; }
+@media (max-width: 740px), (max-height: 540px) and (pointer: coarse) {
+  .motion-on .story { height: 625svh; }
+}
 .motion-on .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .motion-on .chapter { position: absolute; inset: 0; height: 100%; min-height: 0; isolation: auto; overflow: visible; background: none; pointer-events: none; }
 .motion-on .chapter-look { z-index: 0; }
