@@ -126,6 +126,20 @@
     .art--garage { --stroke: #7f93c7; --glow: #26365d; }
     .art--chapter { --stroke: #79b6d0; --glow: #1a445e; }
 
+    .art--house-lights { --stroke: #d98ba9; --glow: #542b47; }
+    .curtain-mark {
+      width: 7rem;
+      height: 4rem;
+      border: 1px solid var(--stroke);
+      border-radius: .25rem;
+      background:
+        linear-gradient(125deg, #3c162e 17%, transparent 45%),
+        linear-gradient(235deg, #3c162e 17%, transparent 45%),
+        repeating-linear-gradient(90deg, #a45174 0 4px, #d38e9a 4px 7px);
+      box-shadow: 0 0 35px #c26b9954;
+    }
+
+
     .calendar-mark {
       display: grid;
       grid-template-columns: repeat(3, .47rem);
@@ -458,6 +472,21 @@
               <p class="category">Sports &amp; athletics</p>
               <h2>Wildcat Courtside</h2>
               <p class="concept">Team operations concept</p>
+            </div>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="./events-by-bliss/">
+          <div class="art art--house-lights" aria-hidden="true">
+            <div class="curtain-mark"></div>
+          </div>
+          <div class="card-body">
+            <div>
+              <p class="category">Event design &amp; production</p>
+              <h2>Events by Bliss</h2>
+              <p class="concept">House Lights scroll concept</p>
             </div>
             <span class="arrow" aria-hidden="true">↗</span>
           </div>
