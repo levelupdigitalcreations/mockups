@@ -594,9 +594,9 @@ background:radial-gradient(ellipse at 50% 39%,#15334cfa,#091e32 54%,#031021 100%
 /* A frontispiece built from the real masthead and a mirrored fold axis. */
 .guiding #top figure{position:relative}
 .guiding .news-fold{position:absolute;display:block;inset:0 0 auto;z-index:4;perspective:1450px;transform:translateX(var(--travel,-25%));opacity:var(--paper-alpha,1)}
-.guiding #top #story .zoom{opacity:var(--reveal,0)!important;clip-path:inset(0 0 0 var(--mask,50%))!important}
+.guiding #top #story .zoom{translate:var(--travel,-25%) 0;opacity:var(--reveal,0)!important;clip-path:inset(0 0 0 var(--mask,50%))!important}
 .paper-leaf,.surface{position:absolute;inset:0}
-.paper-leaf{right:50%;transform:rotateY(var(--fold,-180deg));transform-origin:100% 50%;transform-style:preserve-3d}
+.paper-leaf{right:50%;z-index:1;transform:rotateY(var(--fold,180deg));transform-origin:100% 50%;transform-style:preserve-3d}
 .surface{backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 12px 24px #20180b26}
 .verso{transform:rotateY(180deg);padding:6.5% 7%;background:linear-gradient(90deg,#b7ad9750,#fff3 6%,transparent 15%),#ede4d3;color:#251f19;display:flex;flex-direction:column;justify-content:space-between;container-type:inline-size;border:1px solid #473f2a33}
 .paper-flag{font:700 13.4cqw/.95 Georgia;letter-spacing:-.068em;white-space:nowrap;text-align:center}
@@ -691,7 +691,7 @@ background:radial-gradient(ellipse at 50% 39%,#15334cfa,#091e32 54%,#031021 100%
 
 
 #startGuide:disabled{cursor:progress;opacity:.8}
-.guiding #story figcaption{opacity:var(--reveal,0)}
+.guiding #story figcaption{opacity:calc(1 - var(--paper-alpha,1))}
 .guiding #top .news-fold .paper-flag{font-size:12.3cqw}
 .guiding #top #birthday .signoff{overflow:visible}
 @media (max-width:740px) and (min-height:736px){
@@ -1424,10 +1424,11 @@ function createStudio({$,stops,photos,set,clamp,step,fade,reduced,chap,cues,dura
       set(stops[1],'--reveal',String(reduced.matches?1:step(time,.73,1.22)))
       set(stops[1],'--mask',String(reduced.matches?0:50*(1-step(time,2.19,2.42)))+'%')
       set(paper,'visibility',reduced.matches||alpha===0?'hidden':'visible')
-      set(paper,'--fold',(-180*(1-opened)).toFixed(3)+'deg')
-      set(paper,'--paper-alpha',String(alpha))
+      // The leaf sits left of its hinge. Positive Y rotation brings the free edge toward us.
+      set(paper,'--fold',(180*(1-opened)).toFixed(3)+'deg')
+      set(stops[1],'--paper-alpha',String(reduced.matches?0:alpha))
       set(paper,'--shadow',String(Math.sin(Math.PI*opened)*.62))
-      set(paper,'--travel',String((1-step(time,.69,1.62))*-25)+'%')
+      set(stops[1],'--travel',String(reduced.matches?0:(1-step(time,.69,1.62))*-25)+'%')
     }
     if(i===2||i===3) tune(receiver,(t-chap[3][0])/1.80)
     if(i===3)set(receiver,'--tuned',String(step(t,at(3),at(3)+.66)))
